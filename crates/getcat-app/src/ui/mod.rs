@@ -13,11 +13,13 @@ pub mod diag_view;
 pub mod dock_renderer;
 pub mod folder_settings_sheet;
 pub mod global_headers_sheet;
+pub mod grpc_view;
 pub mod import_sheet;
 pub mod kind_menu;
 pub mod kv_table;
 pub mod mcp_view;
 pub mod model_compare_sheet;
+pub mod mqtt_view;
 pub mod ops_table;
 pub mod request_options;
 pub mod request_pane;
@@ -29,6 +31,7 @@ pub mod runner_sheet;
 pub mod selectable_lines;
 pub mod settings_dialog;
 pub mod sidebar;
+pub mod socketio_view;
 pub mod tab_strip;
 pub mod text;
 pub mod third_party;
@@ -295,14 +298,10 @@ pub(crate) fn section_label(text: SharedString, cx: &App) -> Div {
         .child(text)
 }
 
-/// 发送快捷键的显示文字，与 `main.rs` 里 `primary("enter")` 的绑定一致。
-/// 是按键符号不是文案，不走 i18n。
-pub(crate) fn send_shortcut_label() -> &'static str {
-    if cfg!(target_os = "macos") {
-        "⌘↩"
-    } else {
-        "Ctrl+↩"
-    }
+/// 发送快捷键的显示文字，读取当前生效的快捷键绑定。
+/// 是按键符号不是文案，不走 i18n；用户显式解绑时返回 `None`。
+pub(crate) fn send_shortcut_label(cx: &gpui_kit::App) -> Option<gpui_kit::SharedString> {
+    crate::shortcuts::display_for_id("send_request", cx)
 }
 
 /// Renders the script snippets dropdown button shared by the request Scripts tab and folder settings.
@@ -682,6 +681,9 @@ mod tests {
             assert_eq!(hex(badge_color(RequestBadge::WebSocket, cx)), 0x0b6b8f);
             assert_eq!(hex(badge_color(RequestBadge::Mcp, cx)), 0x7a4fc4);
             assert_eq!(hex(badge_color(RequestBadge::Diagnostics, cx)), 0xa23b6c);
+            assert_eq!(hex(badge_color(RequestBadge::Grpc, cx)), 0x0a6c64);
+            assert_eq!(hex(badge_color(RequestBadge::SocketIo, cx)), 0x9c4800);
+            assert_eq!(hex(badge_color(RequestBadge::Mqtt, cx)), 0x286e22);
             assert_eq!(
                 badge_color(RequestBadge::Method(Method::Post), cx),
                 method_color(Method::Post, cx)
@@ -689,15 +691,21 @@ mod tests {
             assert!(badge_chip_bg(RequestBadge::Method(Method::Get), cx).is_none());
             assert!(badge_chip_bg(RequestBadge::Mcp, cx).is_some());
             assert!(badge_chip_bg(RequestBadge::Diagnostics, cx).is_some());
+            assert!(badge_chip_bg(RequestBadge::Grpc, cx).is_some());
+            assert!(badge_chip_bg(RequestBadge::SocketIo, cx).is_some());
+            assert!(badge_chip_bg(RequestBadge::Mqtt, cx).is_some());
 
             Theme::change(ThemeMode::Dark, None, cx);
             assert_eq!(hex(badge_color(RequestBadge::WebSocket, cx)), 0x5fb0d6);
             assert_eq!(hex(badge_color(RequestBadge::Mcp, cx)), 0xc0a2f2);
             assert_eq!(hex(badge_color(RequestBadge::Diagnostics, cx)), 0xeb8ab6);
+            assert_eq!(hex(badge_color(RequestBadge::Grpc, cx)), 0x54d2c7);
+            assert_eq!(hex(badge_color(RequestBadge::SocketIo, cx)), 0xf0a04b);
+            assert_eq!(hex(badge_color(RequestBadge::Mqtt, cx)), 0x7ed06a);
         });
     }
 
-    /// WS / MCP badges sit on the same surfaces as method names (tabs, sidebar, URL bar).
+    /// WS / MCP / gRPC / Socket.IO / MQTT badges sit on the same surfaces as method names.
     #[gpui_kit::test]
     fn ws_and_mcp_badges_stay_readable(cx: &mut TestAppContext) {
         cx.update(|cx| {
@@ -714,6 +722,9 @@ mod tests {
                     RequestBadge::WebSocket,
                     RequestBadge::Mcp,
                     RequestBadge::Diagnostics,
+                    RequestBadge::Grpc,
+                    RequestBadge::SocketIo,
+                    RequestBadge::Mqtt,
                 ] {
                     for bg in surfaces {
                         let ratio = contrast_ratio(badge_color(badge, cx), bg);

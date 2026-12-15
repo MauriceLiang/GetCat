@@ -9,8 +9,44 @@ common:
   choose: Choisir
   choose_file: Choisir un fichier…
   copy: Copier
+  add: Ajouter
+  none: Aucun
 app:
   workspace_aria: Espace de travail GetCat
+menu:
+  about: "À propos de %{app}"
+  check_updates: Rechercher des mises à jour…
+  settings: Réglages…
+  services: Services
+  hide: "Masquer %{app}"
+  hide_others: Masquer les autres
+  show_all: Tout afficher
+  quit: "Quitter %{app}"
+  file: Fichier
+  new_tab: Nouvel onglet
+  save_request: Enregistrer la requête
+  close_tab: Fermer l’onglet
+  close_window: Fermer la fenêtre
+  edit: Édition
+  undo: Annuler
+  redo: Rétablir
+  cut: Couper
+  copy: Copier
+  paste: Coller
+  select_all: Tout sélectionner
+  find_in_response: Rechercher dans la réponse
+  view: Présentation
+  command_palette: Palette de commandes…
+  history: Historique
+  toggle_sidebar: Afficher/masquer la barre latérale
+  toggle_fullscreen: Activer/quitter le mode plein écran
+  window: Fenêtre
+  minimize: Réduire
+  zoom: Réduire/agrandir
+  help: Aide
+  documentation: Documentation
+  release_notes: Notes de version
+  report_issue: Signaler un problème
 theme:
   system: Système
   light: Clair
@@ -148,6 +184,9 @@ sidebar:
     proto_ws: WebSocket
     proto_mcp: MCP
     proto_diag: Diagnostic
+    proto_grpc: gRPC
+    proto_socketio: Socket.IO
+    proto_mqtt: MQTT
     source_saved: Enregistrée
     source_temp: Temp.
     menu_reveal_saved: Afficher dans les enregistrées
@@ -256,6 +295,16 @@ kind_menu:
   get_cat: Get a Cat
   get_cat_desc: GET getcat.io/cat · JSON, art ASCII ou flux SSE
   get_cat_badge: Clin d’œil
+  group_api_rpc: "API & RPC"
+  graphql: GraphQL
+  graphql_desc: Query, mutation et subscription · Préréglage POST
+  graphql_badge: Préréglage POST
+  grpc: gRPC
+  grpc_desc: ".proto dynamique & Server Reflection · HTTP/2"
+  socketio: Socket.IO
+  socketio_desc: Événements et acks Engine.IO v3/v4
+  mqtt: MQTT
+  mqtt_desc: "Broker Pub/Sub · MQTT 3.1.1 & 5.0"
 url_bar:
   hint_ws_url: Ceci est une URL WebSocket ; une requête %{method} ne peut pas s’y connecter.
   hint_switch_ws: Passer en WebSocket
@@ -296,6 +345,12 @@ request:
   graphql_schema_ready: Schéma chargé · %{types} types
   graphql_schema_failed: "Impossible de récupérer le schéma : %{error}"
   graphql_schema_too_large: la réponse est trop volumineuse
+  graphql_operation_placeholder: Nom d’opération (optionnel)
+  graphql_operation_aria: Nom de l’opération GraphQL
+  graphql_operations: Opérations
+  graphql_unsubscribe: Arrêter
+  graphql_sub_active: Abonnement actif
+  graphql_sub_completed: Abonnement terminé
   body_editor_aria: Éditeur du corps de la requête
   no_file: Aucun fichier sélectionné. Le fichier est envoyé en streaming et n’est jamais chargé en mémoire
   hint_body_too_large: Le corps texte dépasse %{size} ; envisagez un corps fichier pour l’envoyer en streaming
@@ -812,6 +867,39 @@ settings:
   data_subtitle: Emplacement de stockage local et conservation de l’historique
   updates_subtitle: Vérification automatique des mises à jour et source
   about_subtitle: Informations sur l’application, liens et licences open source
+  shortcuts: Raccourcis
+  shortcuts_subtitle: Consulter et personnaliser les raccourcis clavier
+  shortcuts_reset_all: Tout réinitialiser
+  shortcuts_group_request: Requête
+  shortcuts_group_tabs: Onglets et fenêtre
+  shortcuts_group_navigation: Navigation et panneaux
+  shortcuts_group_response: Réponse
+  shortcuts_press_keys: Appuyez sur une touche…
+  shortcuts_record_hint: Échap pour annuler · Retour arrière pour effacer
+  shortcuts_unbound: Non défini
+  shortcuts_reset_one: Réinitialiser
+  shortcuts_record_aria: "Modifier le raccourci pour %{action}"
+  shortcuts_reset_aria: "Réinitialiser le raccourci pour %{action}"
+  shortcuts_err_modifier: Incluez une touche de modification (Cmd/Ctrl/Alt) ou de fonction
+  shortcuts_err_reserved: Réservé par le système ou l’édition de base
+  shortcuts_conflict: "Déjà utilisé par « %{action} »"
+  shortcuts_replace: Remplacer
+  shortcuts_cancel: Annuler
+  shortcut_actions:
+    send_request: Envoyer la requête
+    save_request: Enregistrer la requête
+    new_tab: Nouvel onglet
+    close_tab: Fermer l’onglet
+    close_window: Fermer la fenêtre
+    open_command_palette: Palette de commandes
+    toggle_sidebar: Afficher/masquer la barre latérale
+    open_history: Historique
+    open_clear_history: Effacer l’historique
+    open_settings: Réglages
+    find_in_response: Rechercher dans la réponse
+    copy_response: Copier la réponse
+    toggle_response_wrap: Retour à la ligne dans la réponse
+    toggle_response_pretty: Basculer Pretty / Raw
   about_app_info: Application
   about_support: Soutenir
   open_source: Licences open source
@@ -1748,3 +1836,76 @@ workspaces:
   archive_select_required: Veuillez d’abord sélectionner une archive GetCat valide.
   archive_unlock_required: Veuillez déverrouiller l’archive chiffrée avant d’importer.
   wizard_submit_import_archive: Importer et ouvrir
+
+grpc:
+  url_placeholder: "Endpoint gRPC, ex. grpc://127.0.0.1:50051 ou grpcs://api.example.com"
+  invoke: Invoquer
+  start_stream: Démarrer
+  reflect: Réflexion
+  add_proto: Ajouter .proto
+  choose_proto_prompt: Choisir des fichiers .proto
+  schema_idle: Chargez des fichiers .proto ou lancez la réflexion serveur
+  schema_loading: Chargement du schéma…
+  schema_ready: "Schéma prêt · %{count} services"
+  select_service: Choisir un service
+  select_method: Choisir une méthode
+  service_aria: Service gRPC
+  method_aria: Méthode gRPC
+  tab_message: Message
+  tab_metadata: Métadonnées
+  generate_sample: JSON exemple
+  send_message: Envoyer
+  half_close: Fermer l’envoi
+  message_aria: Message gRPC JSON
+  error_no_schema: Chargez un fichier .proto ou utilisez la réflexion avant d’invoquer.
+  call_failed: Échec de l’appel gRPC
+  empty_title: Prêt pour gRPC
+  empty_body: Saisissez un endpoint, chargez le schéma et choisissez une méthode.
+  response_aria: Réponse gRPC
+  resp_body: Message
+  stream_count: "%{count} événements de flux"
+
+socketio:
+  url_placeholder: "URL Socket.IO, ex. http://127.0.0.1:3000"
+  status_connected: "Connecté · sid=%{sid} · ns=%{ns} (%{transport})"
+  status_disconnected: "Déconnecté : %{reason}"
+  events_count: "%{count} événements"
+  settings_title: Connexion
+  version_aria: Version Socket.IO
+  transport_aria: Transport Socket.IO
+  path: Chemin
+  namespace: Namespace
+  handshake_auth: Auth handshake (JSON)
+  listeners_title: Écouteurs d’événements
+  listener_placeholder: Nom d’événement (vide = tous)…
+  listener_aria: Ajouter un écouteur Socket.IO
+  filter_placeholder: Filtrer les événements…
+  filter_aria: Filtrer les événements Socket.IO
+  event_placeholder: Nom de l’événement
+  event_aria: Nom d’événement Socket.IO
+  expect_ack: Attendre Ack
+  emit: Émettre
+  payload_aria: Payload Socket.IO JSON
+
+mqtt:
+  url_placeholder: "URL du broker MQTT, ex. mqtt://127.0.0.1:1883"
+  status_connected: "Connecté · MQTT %{version} (%{session})"
+  stats_line: "↑ %{published}   ↓ %{received}"
+  broker_settings: Broker
+  version_aria: Version du protocole MQTT
+  clean_session: Session propre
+  username: Utilisateur
+  password: Mot de passe
+  last_will: Testament (LWT)
+  will_topic: Sujet Will
+  will_payload: Contenu Will
+  subscriptions_title: Abonnements
+  sub_topic_aria: Sujet à suivre
+  subscribe: S’abonner
+  filter_placeholder: Filtrer sujets ou messages…
+  filter_aria: Filtrer les messages MQTT
+  topic_placeholder: Sujet, ex. sensors/temp
+  topic_aria: Sujet de publication
+  retain: Retain
+  publish: Publier
+  payload_aria: Contenu MQTT à publier

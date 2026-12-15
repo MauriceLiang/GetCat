@@ -9,8 +9,44 @@ common:
   choose: Choose
   choose_file: Choose file…
   copy: Copy
+  add: Add
+  none: None
 app:
   workspace_aria: GetCat workspace
+menu:
+  about: "About %{app}"
+  check_updates: Check for Updates…
+  settings: Settings…
+  services: Services
+  hide: "Hide %{app}"
+  hide_others: Hide Others
+  show_all: Show All
+  quit: "Quit %{app}"
+  file: File
+  new_tab: New Tab
+  save_request: Save Request
+  close_tab: Close Tab
+  close_window: Close Window
+  edit: Edit
+  undo: Undo
+  redo: Redo
+  cut: Cut
+  copy: Copy
+  paste: Paste
+  select_all: Select All
+  find_in_response: Find in Response
+  view: View
+  command_palette: Command Palette…
+  history: History
+  toggle_sidebar: Toggle Sidebar
+  toggle_fullscreen: Toggle Full Screen
+  window: Window
+  minimize: Minimize
+  zoom: Zoom
+  help: Help
+  documentation: Documentation
+  release_notes: Release Notes
+  report_issue: Report an Issue
 theme:
   system: System
   light: Light
@@ -148,6 +184,9 @@ sidebar:
     proto_ws: WebSocket
     proto_mcp: MCP
     proto_diag: Diagnostics
+    proto_grpc: gRPC
+    proto_socketio: Socket.IO
+    proto_mqtt: MQTT
     source_saved: Saved
     source_temp: Temp
     menu_reveal_saved: Reveal saved request
@@ -256,6 +295,16 @@ kind_menu:
   get_cat: Get a Cat
   get_cat_desc: GET getcat.io/cat · JSON, ASCII art or SSE stream
   get_cat_badge: Easter egg
+  group_api_rpc: "API & RPC"
+  graphql: GraphQL
+  graphql_desc: "Query, mutate & subscribe · POST preset"
+  graphql_badge: POST preset
+  grpc: gRPC
+  grpc_desc: "Dynamic .proto & Server Reflection · HTTP/2"
+  socketio: Socket.IO
+  socketio_desc: "Engine.IO v3/v4 events & acks"
+  mqtt: MQTT
+  mqtt_desc: "Pub/Sub broker · MQTT 3.1.1 & 5.0"
 url_bar:
   hint_ws_url: This is a WebSocket URL; a %{method} request can't connect to it.
   hint_switch_ws: Switch to WebSocket
@@ -296,6 +345,12 @@ request:
   graphql_schema_ready: Schema loaded · %{types} types
   graphql_schema_failed: "Couldn't fetch the schema: %{error}"
   graphql_schema_too_large: the response is too large
+  graphql_operation_placeholder: Operation name (optional)
+  graphql_operation_aria: GraphQL operation name
+  graphql_operations: Operations
+  graphql_unsubscribe: Stop
+  graphql_sub_active: Subscription active
+  graphql_sub_completed: Subscription completed
   body_editor_aria: Request body editor
   no_file: No file selected. The file is streamed when sending and never loaded into memory
   hint_body_too_large: Text body exceeds %{size}; consider a binary body to stream the file instead
@@ -812,6 +867,39 @@ settings:
   data_subtitle: Local storage location and request history retention
   updates_subtitle: Automatic update checks and download source
   about_subtitle: Application info, source links, and open-source notices
+  shortcuts: Shortcuts
+  shortcuts_subtitle: View and customize keyboard shortcuts
+  shortcuts_reset_all: Reset all shortcuts
+  shortcuts_group_request: Request
+  shortcuts_group_tabs: Tabs & Window
+  shortcuts_group_navigation: Navigation & Panels
+  shortcuts_group_response: Response
+  shortcuts_press_keys: Press shortcut…
+  shortcuts_record_hint: Esc to cancel · Backspace to clear
+  shortcuts_unbound: Not set
+  shortcuts_reset_one: Reset
+  shortcuts_record_aria: "Change shortcut for %{action}"
+  shortcuts_reset_aria: "Reset shortcut for %{action}"
+  shortcuts_err_modifier: Include a modifier key (Cmd/Ctrl/Alt) or function key
+  shortcuts_err_reserved: Reserved by the system or core editor
+  shortcuts_conflict: "Already used by “%{action}”"
+  shortcuts_replace: Replace
+  shortcuts_cancel: Cancel
+  shortcut_actions:
+    send_request: Send request
+    save_request: Save request
+    new_tab: New tab
+    close_tab: Close tab
+    close_window: Close window
+    open_command_palette: Command palette
+    toggle_sidebar: Toggle sidebar
+    open_history: History
+    open_clear_history: Clear history
+    open_settings: Settings
+    find_in_response: Find in response
+    copy_response: Copy response
+    toggle_response_wrap: Toggle response line wrap
+    toggle_response_pretty: Toggle Pretty / Raw response
   about_app_info: Application
   about_support: Support
   open_source: Open-source licenses
@@ -1748,3 +1836,76 @@ workspaces:
   archive_select_required: Please choose a valid GetCat workspace archive first.
   archive_unlock_required: Please unlock the encrypted archive before importing.
   wizard_submit_import_archive: Import & Open
+
+grpc:
+  url_placeholder: "Enter gRPC endpoint, e.g. grpc://127.0.0.1:50051 or grpcs://api.example.com"
+  invoke: Invoke
+  start_stream: Start
+  reflect: Reflect
+  add_proto: Add .proto
+  choose_proto_prompt: Choose .proto files
+  schema_idle: Load .proto files or fetch Server Reflection
+  schema_loading: Loading schema…
+  schema_ready: "Schema ready · %{count} services"
+  select_service: Select service
+  select_method: Select method
+  service_aria: gRPC service
+  method_aria: gRPC method
+  tab_message: Message
+  tab_metadata: Metadata
+  generate_sample: Sample JSON
+  send_message: Send message
+  half_close: Half-close
+  message_aria: gRPC request message JSON
+  error_no_schema: Load a .proto file or fetch Server Reflection before invoking.
+  call_failed: gRPC call failed
+  empty_title: Ready to invoke gRPC
+  empty_body: Enter an endpoint, load a schema via Reflection or .proto files, pick a method, and invoke.
+  response_aria: gRPC response body
+  resp_body: Message
+  stream_count: "%{count} stream events"
+
+socketio:
+  url_placeholder: "Enter Socket.IO server URL, e.g. http://127.0.0.1:3000"
+  status_connected: "Connected · sid=%{sid} · ns=%{ns} (%{transport})"
+  status_disconnected: "Disconnected: %{reason}"
+  events_count: "%{count} events"
+  settings_title: Connection
+  version_aria: Socket.IO protocol version
+  transport_aria: Socket.IO transport
+  path: Path
+  namespace: Namespace
+  handshake_auth: Handshake auth (JSON)
+  listeners_title: Event listeners
+  listener_placeholder: Event name (empty = all)…
+  listener_aria: Add Socket.IO event listener
+  filter_placeholder: Filter events…
+  filter_aria: Filter Socket.IO events
+  event_placeholder: Event name
+  event_aria: Socket.IO event name
+  expect_ack: Expect ack
+  emit: Emit
+  payload_aria: Socket.IO event payload JSON
+
+mqtt:
+  url_placeholder: "Enter MQTT broker URL, e.g. mqtt://127.0.0.1:1883 or mqtts://broker.example.com"
+  status_connected: "Connected · MQTT %{version} (%{session})"
+  stats_line: "↑ %{published}   ↓ %{received}"
+  broker_settings: Broker
+  version_aria: MQTT protocol version
+  clean_session: Clean session
+  username: Username
+  password: Password
+  last_will: Last Will
+  will_topic: Will topic
+  will_payload: Will payload
+  subscriptions_title: Subscriptions
+  sub_topic_aria: Topic to subscribe
+  subscribe: Subscribe
+  filter_placeholder: Filter topics or payload…
+  filter_aria: Filter MQTT messages
+  topic_placeholder: Topic, e.g. sensors/temp
+  topic_aria: Publish topic
+  retain: Retain
+  publish: Publish
+  payload_aria: MQTT publish payload
